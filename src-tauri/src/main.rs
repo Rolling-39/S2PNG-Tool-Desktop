@@ -468,7 +468,10 @@ fn main() {
             let window = app.get_webview_window("main")
                 .expect("no main window");
             #[cfg(target_os = "windows")]
-            let _ = window_vibrancy::apply_blur(&window, None);
+            {
+                // Dark acrylic: blends well with dark mode, most compatible blur effect
+                let _ = window_vibrancy::apply_acrylic(&window, Some((18, 18, 18, 64)));
+            }
             #[cfg(target_os = "macos")]
             let _ = window_vibrancy::apply_vibrancy(
                 &window,
