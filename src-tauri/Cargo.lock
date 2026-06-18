@@ -3176,6 +3176,7 @@ dependencies = [
  "tauri-plugin-fs",
  "tokio",
  "walkdir",
+ "window-vibrancy",
 ]
 
 [[package]]

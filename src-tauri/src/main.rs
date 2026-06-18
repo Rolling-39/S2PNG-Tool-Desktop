@@ -464,6 +464,18 @@ fn main() {
         .plugin(tauri_plugin_dialog::init())
         .plugin(tauri_plugin_fs::init())
         .plugin(tauri_plugin_clipboard_manager::init())
+        .setup(|app| {
+            let window = app.get_webview_window("main")
+                .expect("no main window");
+            #[cfg(target_os = "windows")]
+            let _ = window_vibrancy::apply_blur(&window, None);
+            #[cfg(target_os = "macos")]
+            let _ = window_vibrancy::apply_vibrancy(
+                &window,
+                window_vibrancy::NSVisualEffectMaterial::HudWindow,
+            );
+            Ok(())
+        })
         .invoke_handler(tauri::generate_handler![
             minimize_window, toggle_maximize_window, close_app_window,
             cancel_operation, reset_cancel_flag,
