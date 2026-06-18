@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>S2PNG Tool</title>
+    <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+    <div class="app">
+        <header class="titlebar" data-tauri-drag-region>
+            <span class="titlebar-title">S2PNG Tool</span>
+            <div class="titlebar-controls">
+                <button class="tb-btn" id="tbMin" title="最小化">-</button>
+                <button class="tb-btn" id="tbMax" title="最大化">+</button>
+                <button class="tb-btn tb-close" id="tbClose" title="关闭">x</button>
+            </div>
+        </header>
+
+        <div class="app-body">
+            <aside class="sidebar">
+                <nav class="sidebar-nav" id="sidebarNav">
+                    <button class="nav-item active" data-panel="encode"><span class="nav-icon">+</span> 编码</button>
+                    <button class="nav-item" data-panel="decode"><span class="nav-icon">-</span> 解码</button>
+                    <button class="nav-item" data-panel="batch"><span class="nav-icon">=</span> 批量</button>
+                    <button class="nav-item" data-panel="log" style="margin-top:auto;"><span class="nav-icon">*</span> 日志</button>
+                </nav>
+                <div class="sidebar-footer">© Rolling</div>
+            </aside>
+            <main class="content" id="content"></main>
+        </div>
+    </div>
+    <script type="module" src="/main.js"></script>
+</body>
+</html>

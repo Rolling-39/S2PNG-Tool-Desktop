@@ -1,0 +1,27 @@
+{
+  "productName": "S2PNG Tool",
+  "version": "1.0.0",
+  "identifier": "com.rolling.s2png-tool",
+  "build": {
+    "frontendDist": "../dist",
+    "devUrl": "http://localhost:1420",
+    "beforeDevCommand": "npx vite",
+    "beforeBuildCommand": "npx vite build"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "title": "S2PNG Tool",
+        "width": 960,
+        "height": 680,
+        "minWidth": 800,
+        "minHeight": 540,
+        "decorations": false
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  }
+}
